@@ -5,3 +5,4 @@
 
 
 * The documentation has been updated, it will continue to improve now that the 0.1.0 version is ready.
+* in this version of code there is a new folder called JSON_EXAMPLES, this folder is not compiled into the Gem but will have a list of example JSON files to create OPC assets.
