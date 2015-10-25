@@ -43,4 +43,6 @@ Containers always start with a "/" the base container for all of your objects is
     * for delete: -C _container (container need to be the full path)_
     * for create: -j _json file_
     * for update: --update_list _comma separated value pair of fields to be updated disabled=false,..._
+ * network -u _username_ -i _identity_domain_ -p _password_ -R _RESTAPI_ -j _json file_ 
+     * operations determined by JSON file, can create and delete any Network object or objects in sequence with one file, see examples in JSON-EXAMPLES folder
 
