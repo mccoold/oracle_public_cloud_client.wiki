@@ -12,7 +12,7 @@ _Note: This page is the same as the file in the Gem_
 
 * opccreate -u _username_ -i _identity_domain_ -p _password_ -j _JSON_file_ -A _jcs or dbcs_
 * opclst -u _username_ -i _identity_domain_ -p _password_ -A _jcs or dbcs_  
-  * Returns details on a specific Java or DB Instance
+  * Returns high level details on all Java or DB Instances in the ID Domain
 * opclst -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -A _jcs or dbcs_  
   * Returns details on a specific Java or DB Instance
 * opcdelete -u _username_ -i _identity_domain_ -p _password_  -A _jcs or dbcs_
