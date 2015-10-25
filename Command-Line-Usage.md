@@ -1,20 +1,28 @@
-Overview
+**Overview**
 
-    This is the function tool set for the Oracle public cloud. This tool will allow you to have command line functions proioning and maintaining cloud elements in the Oracle public cloud.
-    The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
-    Version 0.0.2
+This is the function tool set for the Oracle public cloud. This tool will allow you to have 
+command line functions provisioning and maintaining cloud elements in the Oracle public cloud.
 
-** Java Cloud Service **
+  * The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
+  *     Version 0.0.2
 
-    jcscreate -u username -i identity_domain -p password -j JSON_file
-    jcsmanage -u username -i identity_domain -p password -A action -I instance name (available actions: stop, start, scaleup, scalein(requires --server_id), avail_patches, applied_patches, patch_precheck(requires --patch_id), patch(requires --patch_id), patch_rollback(requires --patch_id))
-    opclst -i youridentitydomain -u username -p password -A jcs > returns a list of all jcs instances for that account
-    opclst -i youridentitydomain -u username -p password -I Instance Service Name -A jcs >> returns details on a specific Java Instance
-    jcsdelete -u username -i identity_domain -p password -c delete config json
-    jcsbackuplist u username -i identity_domain -p password -I instance name
-    jcsbackupconfiglist u username -i identity_domain -p password -I instance name
 
-** Database Cloud Service **
+**PaaS General Functions**
+
+* opccreate -u _username_ -i _identity_domain_ -p _password_ -j _JSON_file_ -A _jcs or dbcs_
+* opclst -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -A _jcs or dbcs_  
+  * Returns details on a specific Java or DB Instance
+* opcdelete -u _username_ -i _identity_domain_ -p _password_  -A _jcs or dbcs_
+  * for dbcs instances: -I _Instance Service Name_
+  * for jcs instances: -c _delete config json_
+
+**Java Cloud Service**
+
+* jcsmanage -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -A (available actions: s_top, start, scaleup, scalein(requires --server_id), avail_patches, applied_patches, patch_precheck(requires --patch_id), patch(requires --patch_id), patch_rollback(requires --patch_id))_
+* jcsbackuplist u username -i identity_domain -p password -I instance name
+* jcsbackupconfiglist u username -i identity_domain -p password -I instance name
+
+**Database Cloud Service**
 
     dbcscreate -i youridentitydomain -u username -p password -j JSON_file
     dbcsmanage -i youridentitydomain -u username -p password -A action -I instance name (available actions: stop, start, scaleup, scalein(requires --server_id), avail_patches, applied_patches, patch_precheck(requires --patch_id), patch(requires --patch_id), patch_rollback(requires --patch_id))
