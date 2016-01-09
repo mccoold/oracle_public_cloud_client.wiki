@@ -4,18 +4,18 @@ This is the function tool set for the Oracle public cloud. This tool will allow 
 command line functions provisioning and maintaining cloud elements in the Oracle public cloud.
 
   * The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
-  *  Version 0.2.0
+  *  Version 0.2.1
 
 _Note: This page is the same as the file in the Gem_
 
 **PaaS General Functions**
 
-* opccreate -u _username_ -i _identity_domain_ -p _password_ -j _JSON_file_ -A _jcs or dbcs_
+* opccreate -u _username_ -i _identity_domain_ -p _password_ -j _JSON_file_ -A _jcs or dbcs_ or _soa
 * opclst -u _username_ -i _identity_domain_ -p _password_ -A _jcs or dbcs_  
-  * Returns high level details on all Java or DB Instances in the ID Domain
-* opclst -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -A _jcs or dbcs_  
-  * Returns details on a specific Java or DB Instance
-* opcdelete -u _username_ -i _identity_domain_ -p _password_  -A _jcs or dbcs_
+  * Returns high level details on all Java or DB or SOA Instances in the ID Domain
+* opclst -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -A _jcs or dbcs_  or _soa_
+  * Returns details on a specific Java or DB or SOA Instance 
+* opcdelete -u _username_ -i _identity_domain_ -p _password_  -A _jcs or dbcs_ or _soa_
   * for dbcs instances: -I _Instance Service Name_
   * for jcs instances: -c _delete config json_
 
@@ -48,3 +48,5 @@ Containers always start with a "/" the base container for all of your objects is
     * for update: --update_list _comma separated value pair of fields to be updated disabled=false,..._
  * network -u _username_ -i _identity_domain_ -p _password_ -R _RESTAPI_ -j _json file_ 
      * operations determined by JSON file, can create and delete any Network object or objects in sequence with one file, see examples in JSON-EXAMPLES folder
+ * computeinst -u _username_ -i _identity_domain_ -p _password_ -A _list create shape_list delete_
+    * for create: -j _json file_ 
