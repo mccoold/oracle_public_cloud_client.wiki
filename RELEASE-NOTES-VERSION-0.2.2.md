@@ -11,3 +11,6 @@ Functionality retested and issues resolved in this release:
 * soa is now supported(there is a issue with the REST service itself that limits some functionality currently)
 * stopping and starting JCS and DBCS instances works (SOA to be certified shortly)
 * Functionality to set REST end point URL for all functionality (This is for support of the Oracle Public Cloud Machine)
+
+
+* If you find an issue **Please**  open an issue so I can track it
