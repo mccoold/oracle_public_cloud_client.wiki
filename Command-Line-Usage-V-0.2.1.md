@@ -4,7 +4,7 @@ This is the function tool set for the Oracle public cloud. This tool will allow 
 command line functions provisioning and maintaining cloud elements in the Oracle public cloud.
 
   * The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
-  *  Version 0.2.1
+  *  Version 0.2.2
 
 _Note: This page is the same as the file in the Gem_
 
