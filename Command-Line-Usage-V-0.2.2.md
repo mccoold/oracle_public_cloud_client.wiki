@@ -3,14 +3,14 @@
 This is the function tool set for the Oracle public cloud. This tool will allow you to have 
 command line functions provisioning and maintaining cloud elements in the Oracle public cloud.
 
-  * The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality
+  * The gem handles both the IaaS and PaaS(JaaS, DBaaS, SOA) functionality
   *  Version 0.2.2
 
 _Note: This page is the same as the file in the Gem_
 
 **PaaS General Functions**
 
-* opccreate -u _username_ -i _identity_domain_ -p _password_ -j _JSON_file_ -A _jcs or dbcs_ or _soa
+* opccreate -u _username_ -i _identity_domain_ -p _password_ -j _JSON_file_ -A _jcs or dbcs_ _or soa_
 * opclst -u _username_ -i _identity_domain_ -p _password_ -A _jcs or dbcs_  
   * Returns high level details on all Java or DB or SOA Instances in the ID Domain
 * opclst -u _username_ -i _identity_domain_ -p _password_ -I _Instance Service Name_ -A _jcs or dbcs_  or _soa_
@@ -21,16 +21,20 @@ _Note: This page is the same as the file in the Gem_
 
 **Java Cloud Service**
 
-* jcsmanage -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -A (available actions: stop, start, scaleup, scalein(requires --server_id), avail_patches, applied_patches, patch_precheck(requires --patch_id), patch(requires --patch_id), patch_rollback(requires --patch_id))_
-* jcsbackup -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -A (available actions: list, create, initiate, config_list, delete)
+* jcsmanage -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -S _jcs soa_ -A  _stop, start, scaleup, scalein, avail_patches, applied_patches, patch_precheck, patch, patch_rollback_
+   * patch_precheck, patch, and patch_rollback: requires --patch_id
+   * scalein : requires --server_id
+* jcsbackup -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -A _list, create, initiate, config_list, delete_
    * -j _JSONFILE_  for create
-* datagrid -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -A (available actions: list,
-create,  config_list, delete)
+* datagrid -u _username_ -i _identity_domain_ -p _password_ -I _instance name_ -A _list,
+create,  config_list, delete_
    * -j _JSONFILE_  for create
 
 **Database Cloud Service**
 
- * dbcsmanage -u _username_ -i _identity_domain_ -p _password_  -I _instance name_ -A _action (available actions: stop, start, scaleup, scalein(requires --server_id), avail_patches, applied_patches, patch_precheck(requires --patch_id), patch(requires --patch_id), patch_rollback(requires --patch_id))_
+ * dbcsmanage -u _username_ -i _identity_domain_ -p _password_  -I _instance name_ -A _stop, start, scaleup, scalein, avail_patches, applied_patches, patch_precheck, patch, patch_rollback_
+   * patch_precheck, patch, and patch_rollback: requires --patch_id
+   * scalein : requires --server_id
    
 **IaaS Services**
 
@@ -50,3 +54,5 @@ Containers always start with a "/" the base container for all of your objects is
      * operations determined by JSON file, can create and delete any Network object or objects in sequence with one file, see examples in JSON-EXAMPLES folder
  * computeinst -u _username_ -i _identity_domain_ -p _password_ -A _list create shape_list delete_
     * for create: -j _json file_ 
+ * objstrg -u _username_ -i _identity_domain_ -p _password_ -A _list, create, delete_
+   * for create and delete: -C _container_
