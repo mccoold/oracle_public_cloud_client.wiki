@@ -1,0 +1,1 @@
+The underlying gem the command line uses does have support for proxy servers. To enable proxy servers create a file in your home directory called opcclientcfg.conf In the file define two properties proxy_addr and proxy_port
