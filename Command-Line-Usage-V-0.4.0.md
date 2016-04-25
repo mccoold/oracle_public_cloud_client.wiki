@@ -45,16 +45,16 @@ all functions take the options: -u _username_ -i _identity_domain_ -p _password_
 
 For the IaaS services, except object storage, there is a concept of administration/config containers where configuration objects or stored. Containers always start with a "/" the base container for all of your objects is "/Compute-your id domain/" in some calls that is populated for you, in other cases you need to specify the entire container tree, this will be spelled out in the documentation Also for all of these methods the REST endpoint will be different for each account so it needs to be passed via the -R flag
 
-    * ntwrk_lst -u username -i identity_domain -p password -A list or details -C container (container need to be the full path) -R RESTAPI -A (available actions: secapp, secrule, seclist, seciplist, secassoc, ip_reservation, ip_association)
     * opcnetworkclient  -A (create or delete) -R RESTAPI
        * for delete: -C container (container need to be the full path)
-       * for create: -j json file
-       * for update: --update_list comma separated value pair of fields to be updated disabled=false,...
-    * network_bulkload  -R RESTAPI -j json file
+       * for create: -j JSON file
+       * for update: --update_list comma separated value pair of fields to be updated
+    * network_bulkload  -R _RESTAPI_ -j _JSON_ _file_
       operations determined by JSON file, can create and delete any Network object or objects in sequence with  one  file, see examples in JSON-EXAMPLES folder
-
-    * opccompute -u username -i identity_domain -p password -A list create shape_list delete
-      * for create: -j json file
+    * opccompute -S _block_storage, snap_storage, instance, snapshot_ -A _see below_
+         * if "S" = instance -A list, create, shape_list delete, imagelist_list, machineimage_list
+         * if "S" = block_storage -A _list, create, delete_
+         * for create: -j json file
     * objstrg -u username -i identity_domain -p password -A list, create, delete
       * for create and delete: -C container
     * orch_client -u username -i identity_domain -p password -A create or delete -R RESTAPI
