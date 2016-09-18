@@ -92,6 +92,14 @@ For the IaaS services, except object storage, there is a concept of administrati
 *  Proxy Support
 *  Config files for setting up your environment
  
+**Installing typhoeus on Windows**
+
+Installing typhoeus on windows can be a bit tricky, it has a dependecy on libcurl that causes issues on Windows.
+Below are two links, one to a blog on how to fix the problem and one for the library download
+
+
+[Blog](http://blog.cloud-mes.com/2014/08/19/how-to-install-gem-curb-in-windows/)
+[curl_download](http://curl.haxx.se/gknw.net/7.40.0/dist-w64/curl-7.40.0-rtmp-ssh2-ssl-sspi-zlib-winidn-static-bin-w64.7z)
 
 ### Repo Owner ###
 
