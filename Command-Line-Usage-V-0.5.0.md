@@ -10,12 +10,9 @@ This is the function tool set for the Oracle public cloud. This tool will allow 
 Note: This page is the same as the file in the Gem
 
 ## General
-the primary command for all functions is opc, followed by the service you want to leverage.
-
+The base command for all functions is opc, followed by the service you want to leverage. For the IaaS services(compute, network, blockstorage) there is a concept of administration/configuration containers where configuration objects or stored. Containers always start with a "/" the base container for all of your objects is "/Compute-your id domain/"  you need to specify the entire container tree, this will be spelled out in the documentation Also for all of these methods the REST endpoint will be different for each account so it needs to be passed via the -R flag
 
     * example:  opc compute instance -A list -C <Container_name>
-
-For the IaaS services, except object storage, there is a concept of administration/configuration containers where configuration objects or stored. Containers always start with a "/" the base container for all of your objects is "/Compute-your id domain/"  you need to specify the entire container tree, this will be spelled out in the documentation Also for all of these methods the REST endpoint will be different for each account so it needs to be passed via the -R flag
 
 # Full list of Commands
 
@@ -26,7 +23,7 @@ For the IaaS services, except object storage, there is a concept of administrati
        opc paas datagrid (options)              opc network ssh_key (options)
        opc blockstorage (options)               opc network seciplist (options)
        opc orchestration (options)              opc network ip_reservation (options)
-
+       opc bmc instance (options)               opc network ip_association (options)
 
 ## Java Cloud Service
 
