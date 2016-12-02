@@ -24,8 +24,12 @@ The base command for all functions is opc, followed by the service you want to l
        opc blockstorage (options)               opc network seciplist (options)
        opc orchestration (options)              opc network ip_reservation (options)
        opc bmc instance (options)               opc network ip_association (options)
+       opc bmc network vcn (options)            opc bmc network subnets (options)
+       opc bmc ecosystem (options)              opc bmc network gateway (options)  
+       opc bmc network route (options)          opc bmc storage (options)
 
 ## Java Cloud Service
+
 
     * jcsmanage -I instance name -S jcs soa -A stop, start, scaleup, scalein, avail_patches, applied_patches,
       patch_precheck, patch, patch_rollback
