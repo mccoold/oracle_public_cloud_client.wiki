@@ -101,6 +101,10 @@ Below are two links, one to a blog on how to fix the problem and one for the lib
 
  gem install curb --platform=ruby -- --with-curl-lib=C:/curl-7.40.0-devel-mingw32/bin --with-curl-include=C:/curl-7.40.0-devel-mingw32/include
 
+##Config File##
+The config file must be located in your home directory, the name of the file must be opcclientcfg
+
+
 ### Repo Owner ###
 
 * Daryn McCool 
