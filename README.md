@@ -88,6 +88,8 @@ The base command for all functions is opc, followed by the service you want to l
     * Add the following line:  
 bmcenable = true
 
+* If you are installing on Windows you will need to follow the instructions below and you will also need to run all transactions through fiddler.
+
 **Installing typhoeus on Windows**
 
 Installing typhoeus on windows can be a bit tricky, it has a dependecy on libcurl that causes issues on Windows.
