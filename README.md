@@ -102,7 +102,27 @@ Below are two links, one to a blog on how to fix the problem and one for the lib
  gem install curb --platform=ruby -- --with-curl-lib=C:/curl-7.40.0-devel-mingw32/bin --with-curl-include=C:/curl-7.40.0-devel-mingw32/include
 
 ##Config File##
-The config file must be located in your home directory, the name of the file must be opcclientcfg
+The config file must be located in your home directory, the name of the file must be opcclientcfg.conf
+
+example inputs for the file
+
+              proxy_addr = 127.0.0.1
+              proxy_port = 8888
+              id_domain = youriddomain
+              rest_endpoint = https://api-z16.compute.em2.oraclecloud.com
+              user_name = user
+              bmcenable = true
+              tenancy = ocid1.tenancy.oc1..aaaaaaaa6acdk7gv4vaewlhdwqnu3jhuz6tgzcb34wm7vziyisfq
+              fingerprint = a9:36:c8:66:4d:de:73:ed8:65:32:d4:b0:86:bf
+              key_file = C:\Users\user\Documents\Oracle\bmc_key
+              debug = false
+              bmc_user = ocid1.user.oc1..aaaaaaaagibnmbxvm3akf7kb6ilvdpdpg7jhulibnbmssq
+              region = us-phoenix-1
+              pass_phrase = passphrase for apikey if you set one
+              log_requests = false
+              verify_certs = 0
+              compartment = ocid1.compartment.oc1..aaamu7lfr6c5lq2xfxyo43ci5qgkfs32ipcpakv4q
+
 
 
 ### Repo Owner ###
