@@ -6,7 +6,7 @@
 command line functions proioning and maintaining cloud elements in the Oracle public cloud.  
 The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality.  This functionality comes as part of 
 the knife plugin gem and can be used alone or with Chef.
-* Version 0.4.1
+* Version 0.5.0
 
 ### Setup and Dependencies ###
 
@@ -15,49 +15,55 @@ gem install oracle_public_cloud_client
 
 
 + **Dependencies:** 
-    *  OPC-0.3.3
+    *  OPC-0.4.0
     * json 1.8.3
     * http
     * rubygems
     * optparse
+    * oraclebmi
 
 + **Executables**: 
-      * This is a command line tool all functions will require .bat for windows.  They all take options use -h for list of available options, if a required option is not provided the tool will return an error asking for the required option.
+      opc   
+      for list of options use -h for list of available options, if a required option is not provided the tool will return an error asking for the required option.
 
+
+#
 
 ## Overview
 
 This is the function tool set for the Oracle public cloud. This tool will allow you to have command line functions provisioning and maintaining cloud elements in the Oracle public cloud.
 
-    * The gem handles both the IaaS and PaaS(JaaS, DBaaS, SOA) functionality
-    * Version 0.4.1
+    * The gem handles Baremetal, IaaS and PaaS(JaaS, DBaaS, SOA) functionality
+    * Version 0.5.0
 
 Note: This page is the same as the file in the Gem
 
 ## General
+The base command for all functions is opc, followed by the service you want to leverage. For the IaaS services(compute, network, blockstorage) there is a concept of administration/configuration containers where configuration objects or stored. Containers always start with a "/" the base container for all of your objects is "/Compute-your id domain/"  you need to specify the entire container tree, this will be spelled out in the documentation Also for all of these methods the REST endpoint will be different for each account so it needs to be passed via the -R flag
 
-all functions take the options: -u _username_ -i _identity_domain_ -p _password_
-## PaaS General Functions
+    * example:  opc compute instance -A list -C <Container_name>
 
-    * opccreate  -j JSON_file -A jcs or dbcs or soa
-    * opclst -A jcs or dbcs
-        Returns high level details on all Java or DB or SOA Instances in the ID Domain
-    * opclst -I Instance Service Name -A jcs or dbcs or soa
-        Returns details on a specific Java or DB or SOA Instance
-    * opcdelete  -A jcs or dbcs or soa
-        * for dbcs instances: -I Instance Service Name
-        * for jcs instances: -c delete config json
+# Full list of Commands
+
+       opc compute instance (options)           opc network secrule (options)     
+       opc paas jcs (options)                   opc network secapp (options) 
+       opc paas dbcs (options)                  opc network seclist (options)
+       opc paas soa (options)                   opc network secassoc (options)
+       opc paas datagrid (options)              opc network ssh_key (options)
+       opc blockstorage (options)               opc network seciplist (options)
+       opc orchestration (options)              opc network ip_reservation (options)
+       opc bmc instance (options)               opc network ip_association (options)
+       opc bmc network vcn (options)            opc bmc network subnets (options)
+       opc bmc ecosystem (options)              opc bmc network gateway (options)  
+       opc bmc network route (options)          opc bmc storage (options)
 
 ## Java Cloud Service
+
 
     * jcsmanage -I instance name -S jcs soa -A stop, start, scaleup, scalein, avail_patches, applied_patches,
       patch_precheck, patch, patch_rollback
        * patch_precheck, patch, and patch_rollback: requires --patch_id
        * scalein : requires --server_id
-    * jcsbackup -I instance name -A list, create, initiate, config_list, delete
-       * -j JSONFILE for create
-    * datagrid -I instance name -A list, create, config_list, delete
-       * -j JSONFILE for create
 
 ## Database Cloud Service
 
@@ -66,32 +72,22 @@ all functions take the options: -u _username_ -i _identity_domain_ -p _password_
         patch_precheck, patch, and patch_rollback: requires --patch_id
         scalein : requires --server_id
 
-## IaaS Services
-
-For the IaaS services, except object storage, there is a concept of administration/config containers where configuration objects or stored. Containers always start with a "/" the base container for all of your objects is "/Compute-your id domain/" in some calls that is populated for you, in other cases you need to specify the entire container tree, this will be spelled out in the documentation Also for all of these methods the REST endpoint will be different for each account so it needs to be passed via the -R flag
-
-    * opcnetworkclient  -A (create or delete) -R RESTAPI -S (secrule, secapp, seclist, secassoc, seciplist, ip_reservation', 'ip_association', ssh_key)
-       * for delete, list, and details: -C container (container need to be the full path)
-       * for create: -j JSON file
-       
-    * network_bulkload  -R RESTAPI -j _JSON file
-      operations determined by JSON file, can create and delete any Network object or objects in sequence with  one  file, see examples in JSON-EXAMPLES folder
-    * opccompute -S block_storage, volume_snapshot, instance, inst_snapshot -A see below
-         * if "-S" = instance -A (list, create, shape_list delete, imagelist_list, machineimage_list)
-         * if "-S" = block_storage -A (list, create, delete)
-         * create, for all services: -j json file
-    * objstrg -A list, create, delete
-      * for create and delete: -C container
-    * orch_client -A create or delete -R RESTAPI
-      * for update or delete: -C container (container need to be the full path)
-      * for create: -j json file
-
-
 
 **Features**
+
 *  Proxy Support
 *  Config files for setting up your environment
- 
+
+
+**Installing bmc gem**
+
+* The OracelBMC gem is not on rubygems.org, so if you wish to use it you must do the the following:
+* Install the gem manually from the following URL:
+[OracleBMC](https://docs.us-phoenix-1.oraclecloud.com/tools/ruby/1.0.1/#label-Downloading+and+Installing+the+Gem+File)
+* Once the gem is installed you will need to update the config file in your home directory.
+    * Add the following line:  
+bmcenable = true
+
 **Installing typhoeus on Windows**
 
 Installing typhoeus on windows can be a bit tricky, it has a dependecy on libcurl that causes issues on Windows.
@@ -99,7 +95,11 @@ Below are two links, one to a blog on how to fix the problem and one for the lib
 
 
 [Blog](http://blog.cloud-mes.com/2014/08/19/how-to-install-gem-curb-in-windows/)
+
+
 [curl_download](http://curl.haxx.se/gknw.net/7.40.0/dist-w64/curl-7.40.0-rtmp-ssh2-ssl-sspi-zlib-winidn-static-bin-w64.7z)
+
+ gem install curb --platform=ruby -- --with-curl-lib=C:/curl-7.40.0-devel-mingw32/bin --with-curl-include=C:/curl-7.40.0-devel-mingw32/include
 
 ### Repo Owner ###
 
