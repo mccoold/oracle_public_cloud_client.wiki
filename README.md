@@ -2,9 +2,8 @@
 
 ### Overview ###
 
-* This is a command line tool set for the Oracle public cloud.  This tool will allow you to have 
-command line functions proioning and maintaining cloud elements in the Oracle public cloud.  
-The gem handles both the IaaS and PaaS(JaaS, DBaaS) functinality.  This functionality comes as part of 
+* This is a command line tool set for the Oracle public cloud(IaaS, Bare Metal, and PaaS.  This tool will allow you to have command line functions for provisioning and maintaining cloud assets in the Oracle Public Cloud.  
+The gem handles both the IaaS(VM and BM) and PaaS(JaaS, DBaaS) functinality.  This functionality comes as part of 
 the knife plugin gem and can be used alone or with Chef.
 * Version 0.5.0
 
@@ -20,7 +19,7 @@ gem install oracle_public_cloud_client
     * http
     * rubygems
     * optparse
-    * oraclebmi
+    * oraclebmc  (This gem is not on rubygems.org and will need to be manually installed, see instructions below)
 
 + **Executables**: 
       opc   
@@ -36,7 +35,6 @@ This is the function tool set for the Oracle public cloud. This tool will allow 
     * The gem handles Baremetal, IaaS and PaaS(JaaS, DBaaS, SOA) functionality
     * Version 0.5.0
 
-Note: This page is the same as the file in the Gem
 
 ## General
 The base command for all functions is opc, followed by the service you want to leverage. For the IaaS services(compute, network, blockstorage) there is a concept of administration/configuration containers where configuration objects or stored. Containers always start with a "/" the base container for all of your objects is "/Compute-your id domain/"  you need to specify the entire container tree, this will be spelled out in the documentation Also for all of these methods the REST endpoint will be different for each account so it needs to be passed via the -R flag
@@ -83,6 +81,8 @@ The base command for all functions is opc, followed by the service you want to l
 
 * The OracelBMC gem is not on rubygems.org, so if you wish to use it you must do the the following:
 * Install the gem manually from the following URL:
+* This gem is designed so that you do not need to install the oraclebmc gem to use it, but does need to be installed if you want to leverage any of the BMC functionality.  The oraclebmc gem leverages typhoeus gem which requires curl, this gem does not work on windows.
+
 [OracleBMC](https://docs.us-phoenix-1.oraclecloud.com/tools/ruby/1.0.1/#label-Downloading+and+Installing+the+Gem+File)
 * Once the gem is installed you will need to update the config file in your home directory.
     * Add the following line:  
