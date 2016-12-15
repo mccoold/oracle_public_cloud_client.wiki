@@ -85,14 +85,16 @@ The base command for all functions is opc, followed by the service you want to l
 
 [OracleBMC](https://docs.us-phoenix-1.oraclecloud.com/tools/ruby/1.0.1/#label-Downloading+and+Installing+the+Gem+File)
 * Once the gem is installed you will need to update the config file in your home directory.
+(if you do not not have an account with bmc then you do not need to do this)
+
     * Add the following line:  
 bmcenable = true
 
-* If you are installing on Windows you will need to follow the instructions below and you will also need to run all transactions through fiddler.
+* If you are installing on Windows you will need to follow the instructions below and you will also need to run all transactions through fiddler to avoid SSL handshake issues.
 
 **Installing typhoeus on Windows**
 
-Installing typhoeus on windows can be a bit tricky, it has a dependecy on libcurl that causes issues on Windows.
+Installing typhoeus on windows can be a bit tricky or impossible, it has a dependency on libcurl that causes issues on Windows.
 Below are two links, one to a blog on how to fix the problem and one for the library download
 
 
@@ -102,6 +104,9 @@ Below are two links, one to a blog on how to fix the problem and one for the lib
 [curl_download](http://curl.haxx.se/gknw.net/7.40.0/dist-w64/curl-7.40.0-rtmp-ssh2-ssl-sspi-zlib-winidn-static-bin-w64.7z)
 
  gem install curb --platform=ruby -- --with-curl-lib=C:/curl-7.40.0-devel-mingw32/bin --with-curl-include=C:/curl-7.40.0-devel-mingw32/include
+
+
+
 
 ##Config File##
 The config file must be located in your home directory, the name of the file must be opcclientcfg.conf
