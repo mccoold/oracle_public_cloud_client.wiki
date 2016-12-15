@@ -54,7 +54,7 @@ The base command for all functions is opc, followed by the service you want to l
        opc orchestration (options)              opc network ip_reservation (options)
        opc bmc instance (options)               opc network ip_association (options)
        opc bmc network vcn (options)            opc bmc network subnets (options)
-       opc bmc ecosystem (options)              opc bmc network gateway (options)  
+       opc bmc stack (options)                  opc bmc network gateway (options)  
        opc bmc network route (options)          opc bmc storage (options)
 
 ## Java Cloud Service
@@ -126,6 +126,24 @@ example inputs for the file
               compartment = ocid1.compartment.oc1..aaamu7lfr6c5lq2xfxyo43ci5qgkfs32ipcpakv4q
 
 
+The BMC cloud stacks are described in yaml, in the examples folder will be some example files, below is an example snippet
+
+                    compute: 
+                      - 
+                       instances: 
+                         - 
+                          server: 
+                          ad: "ACfH:PHX-AD-1"
+                          attachments: 
+                          - 
+                             volume: Dev_Server_Storage
+                          compartment: Daryn_Admin
+                          display_name: daryn796
+                          image: Oracle-Linux-7.3-2016.12.08-0
+                          shape: BM.Standard1.36
+                          ssh-key: "ssh-key"
+                          subnet: "ACfH:PHX-AD-1"
+                          vcn: daryn_VCN
 
 ### Repo Owner ###
 
