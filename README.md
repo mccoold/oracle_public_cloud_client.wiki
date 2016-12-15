@@ -123,12 +123,12 @@ example inputs for the file
               fingerprint = a9:36:c8:66:4d:de:73:ed8:65:32:d4:b0:86:bf
               key_file = C:\Users\user\Documents\Oracle\bmc_key
               debug = false
-              bmc_user = ocid1.user.oc1..aaaaaaaagibnmbxvm3akf7kb6ilvdpdpg7jhulibnbmssq
+              bmc_user = ocid1.user.oc1..aaaaaaaagibnmbxvm3akf7kb6ilvdpibnbmssq
               region = us-phoenix-1
               pass_phrase = passphrase for apikey if you set one
               log_requests = false
               verify_certs = 0
-              compartment = ocid1.compartment.oc1..aaamu7lfr6c5lq2xfxyo43ci5qgkfs32ipcpakv4q
+              compartment = ocid1.compartment.oc1..aaamu7lfr6c5lq25qgkfs32ipcpakv4q
 
 
 The BMC cloud stacks are described in yaml, in the examples folder will be some example files, below is an example snippet
@@ -142,13 +142,13 @@ The BMC cloud stacks are described in yaml, in the examples folder will be some 
                           attachments: 
                           - 
                              volume: Dev_Server_Storage
-                          compartment: Daryn_Admin
-                          display_name: daryn796
+                          compartment: name
+                          display_name: something
                           image: Oracle-Linux-7.3-2016.12.08-0
                           shape: BM.Standard1.36
                           ssh-key: "ssh-key"
                           subnet: "ACfH:PHX-AD-1"
-                          vcn: daryn_VCN
+                          vcn: VCN_Name
 
 ### Repo Owner ###
 
